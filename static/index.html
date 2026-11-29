@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蔬食餐廳情報站｜佛光永續學院 智慧工具箱</title>
+  <meta name="description" content="查詢《綠．蔬食評鑑指南》2025 年度評鑑餐廳與交通部觀光署全台蔬食餐廳，作為活動聚餐與蔬食推廣參考。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥗%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v=20261129_v1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <main id="main" class="wrap">
+    <section class="card">
+      <div class="title-row">
+        <div>
+          <h1><span aria-hidden="true">🥗</span> 蔬食餐廳情報站</h1>
+          <p class="lead">整理蔬食餐廳資訊，作為活動聚餐與蔬食推廣參考。</p>
+        </div>
+        <button type="button" id="backBtn" class="back-btn" hidden>← 返回智慧工具箱</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="蔬食餐廳情報站">
+        <button type="button" role="tab" id="tab_guide" aria-selected="true" aria-controls="pane_guide" data-tab="guide">🌿 綠．蔬食評鑑餐廳</button>
+        <button type="button" role="tab" id="tab_taiwan" aria-selected="false" aria-controls="pane_taiwan" data-tab="taiwan">🗺️ 全台蔬食餐廳</button>
+      </div>
+
+      <!-- 綠．蔬食評鑑餐廳 -->
+      <section id="pane_guide" role="tabpanel" aria-labelledby="tab_guide" class="pane">
+        <p class="source">資料來源：財團法人綠色公益基金會《綠．蔬食評鑑指南》2025 年度評鑑餐廳（
+          <a href="https://ipuregreen.org/veg/?page_id=1940" target="_blank" rel="noopener">三星</a>、
+          <a href="https://ipuregreen.org/veg/?page_id=1956" target="_blank" rel="noopener">二星</a>、
+          <a href="https://ipuregreen.org/veg/?page_id=1972" target="_blank" rel="noopener">一星</a>）。網站未提供料理類別，「類別」依店名與簡介自動分類。</p>
+        <div class="panel">
+          <form class="filters cols-5" data-form="guide">
+            <label>星級<select name="star"><option value="">全部</option></select></label>
+            <label>店名<input name="name" type="search" placeholder="店名關鍵字"></label>
+            <label>類別<select name="category"><option value="">全部</option></select></label>
+            <label>縣市<select name="city"><option value="">全部</option></select></label>
+            <label>地區<select name="district"><option value="">全部</option></select></label>
+            <label>地址<input name="address" type="search" placeholder="路名、門牌"></label>
+            <label>電話<input name="phone" type="search" placeholder="例如 02-2775"></label>
+            <label>簡介<input name="description" type="search" placeholder="簡介關鍵字"></label>
+            <label>評鑑年度<select name="evaluation_year"><option value="">全部</option></select></label>
+            <div class="actions"><button type="submit" class="btn primary">查詢</button><button type="reset" class="btn">清除條件</button></div>
+          </form>
+          <p class="count" role="status" aria-live="polite">評鑑餐廳數量：<span data-count="guide">—</span> 間</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>星級</th><th>店名</th><th>類別</th><th>縣市</th><th>地區</th><th>地址</th><th>電話</th><th>簡介</th><th class="center nowrap">評鑑年度</th></tr></thead>
+              <tbody data-rows="guide"><tr><td colspan="9" class="empty">載入中…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pager" data-pager="guide"></div>
+        </div>
+      </section>
+
+      <!-- 全台蔬食餐廳 -->
+      <section id="pane_taiwan" role="tabpanel" aria-labelledby="tab_taiwan" class="pane" hidden>
+        <p class="source">資料來源：交通部觀光署「<a href="https://data.gov.tw/dataset/94139" target="_blank" rel="noopener">蔬食餐廳</a>」開放資料（政府資料開放授權條款第 1 版）。「類別」為資料中的素食種類，「簡介」整理自消費價格、營業時間、交通與服務語言。</p>
+        <div class="panel">
+          <form class="filters cols-4" data-form="taiwan">
+            <label>店名<input name="name" type="search" placeholder="店名關鍵字"></label>
+            <label>類別<select name="category"><option value="">全部</option></select></label>
+            <label>縣市<select name="city"><option value="">全部</option></select></label>
+            <label>地區<select name="district"><option value="">全部</option></select></label>
+            <label>地址<input name="address" type="search" placeholder="路名、門牌"></label>
+            <label>電話<input name="phone" type="search" placeholder="例如 02-2894"></label>
+            <label>簡介<input name="description" type="search" placeholder="例如 捷運、週一休、NT$"></label>
+            <div class="actions"><button type="submit" class="btn primary">查詢</button><button type="reset" class="btn">清除條件</button></div>
+          </form>
+          <p class="count" role="status" aria-live="polite">全台蔬食餐廳數量：<span data-count="taiwan">—</span> 間</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>店名</th><th>類別</th><th>縣市</th><th>地區</th><th>地址</th><th>電話</th><th>簡介</th></tr></thead>
+              <tbody data-rows="taiwan"><tr><td colspan="7" class="empty">載入中…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pager" data-pager="taiwan"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js?v=20261129_v1"></script>
+</body>
+</html>

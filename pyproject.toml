@@ -1,0 +1,11 @@
+[project]
+name = "sdgs-vegetarian-restaurant"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+]
+
+[tool.vercel]
+entrypoint = "main:app"
