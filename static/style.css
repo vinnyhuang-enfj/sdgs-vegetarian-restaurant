@@ -91,3 +91,7 @@ body h3, body h4, body h5, body h6 { font-weight: 700 !important; }
 body .font-light, body .font-normal, body .font-medium { font-weight: 400 !important; }
 body .font-semibold { font-weight: 700 !important; }
 body small:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body figcaption, body caption, body .text-xs:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body [class*="text-[10px]"]:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body [class*="text-[11px]"]:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black) { font-weight: 300; }
+
+/* 說明文字（副標、資料來源、分頁資訊）= 300 */
+.lead, .source, .pager { font-weight: 300; }
+.pager button { font-weight: 400; }
