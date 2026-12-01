@@ -44,7 +44,7 @@
     if (tab === "guide") {
       return `<tr>
         <td><span class="star s${r.star}">${"★".repeat(r.star)} ${STAR[r.star] || ""}</span></td>
-        <td class="name"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></td>
+        <td class="name">${/^https?:\/\//i.test(r.url || "") ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name)}</td>
         <td class="nowrap">${categoryCell(r.category)}</td>
         <td class="nowrap">${esc(r.city || "—")}</td>
         <td class="nowrap">${esc(r.district || "—")}</td>
@@ -53,7 +53,7 @@
         <td class="desc">${esc(r.description || "—")}</td>
         <td class="center">${esc(r.evaluation_year)}</td></tr>`;
     }
-    const name = r.website && /^https?:\/\//.test(r.website)
+    const name = r.website && /^https?:\/\//i.test(r.website)
       ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
     return `<tr>
       <td class="name">${name}</td>
