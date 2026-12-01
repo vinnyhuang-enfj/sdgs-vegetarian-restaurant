@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 /* 蔬食餐廳情報站：與佛光永續學院平台一致的綠色系 */
 :root {
   --green: #157a3b; --green-dark: #0f5f2d; --ink: #123b36; --text: #1e293b; --muted: #64748b;
@@ -76,3 +77,17 @@ tbody tr:hover { background: #f8fafc; }
   .filters.cols-5, .filters.cols-4 { grid-template-columns: 1fr; }
   .wrap { padding: 12px 8px 24px; }
 }
+
+
+/* ===== 全站統一字型規範（2026-12-01）：昭源環方 Chiron GoRound TC =====
+   標題 700–900（h1/h2 = 900、h3–h6 = 700）・內文 400・說明文字 300。
+   昭源環方缺字時自動改用思源黑體（Noto Sans TC）顯示，不會出現空白方框。 */
+:root { --font-rounded: 'Chiron GoRound TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'; }
+html, body { font-family: var(--font-rounded) !important; }
+body { font-weight: 400; }
+body *:not(code):not(pre):not(kbd):not(samp) { font-family: var(--font-rounded) !important; }
+body h1, body h2 { font-weight: 900 !important; }
+body h3, body h4, body h5, body h6 { font-weight: 700 !important; }
+body .font-light, body .font-normal, body .font-medium { font-weight: 400 !important; }
+body .font-semibold { font-weight: 700 !important; }
+body small:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body figcaption, body caption, body .text-xs:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body [class*="text-[10px]"]:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black), body [class*="text-[11px]"]:not(.font-semibold):not(.font-bold):not(.font-extrabold):not(.font-black) { font-weight: 300; }
